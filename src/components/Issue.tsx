@@ -16,7 +16,7 @@ type Issued = {
 
 export default function Issue() {
   const { connection } = useConnection()
-  const { publicKey, sendTransaction } = useWallet()
+  const { publicKey, sendTransaction, signTransaction } = useWallet()
 
   const [name, setName] = useState('')
   const [course, setCourse] = useState('')
@@ -56,7 +56,17 @@ export default function Issue() {
       tx.recentBlockhash = latest.blockhash
       tx.feePayer = publicKey
 
-      const sig = await sendTransaction(tx, connection)
+      // Sign in the wallet, then send through our own devnet connection
+      let sig: string
+      if (signTransaction) {
+        const signed = await signTransaction(tx)
+        sig = await connection.sendRawTransaction(signed.serialize(), {
+          preflightCommitment: 'confirmed',
+        })
+      } else {
+        sig = await sendTransaction(tx, connection)
+      }
+
       await connection.confirmTransaction(
         {
           signature: sig,
@@ -76,6 +86,7 @@ export default function Issue() {
         issuer,
       })
     } catch (err) {
+      console.error(err)
       setError(err instanceof Error ? err.message : 'Something went wrong.')
     } finally {
       setLoading(false)
