@@ -1,8 +1,41 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+
+  /* Old purple classes now use brass gold */
+  --color-purple-300: #f0cf8a;
+  --color-purple-400: #e2b75e;
+  --color-purple-500: #b47a18;
+  --color-purple-600: #9a6410;
+}
+
 body {
   margin: 0;
-  background: #0b0b12;
-  color: #e5e7eb;
-  font-family: system-ui, sans-serif;
+  background: #0f1730;
+  color: #e8ecf5;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+.wallet-adapter-button.wallet-adapter-button-trigger {
+  background: #d9a441;
+  color: #1b2038;
+  font-family: inherit;
+  font-weight: 600;
+}
+.wallet-adapter-button.wallet-adapter-button-trigger:not([disabled]):hover {
+  background: #e2b75e;
+}
+
+@keyframes stamp {
+  from { transform: scale(1.7) rotate(-14deg); opacity: 0; }
+  to { transform: scale(1) rotate(-8deg); opacity: 1; }
+}
+.stamp {
+  transform: rotate(-8deg);
+  animation: stamp 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp { animation: none; }
 }
