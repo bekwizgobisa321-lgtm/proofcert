@@ -1,6 +1,8 @@
 # ProofCert
 
 Certificates that anyone can verify on Solana.
+<img width="1896" height="870" alt="image" src="https://github.com/user-attachments/assets/36abed3b-d34a-4ab2-a985-a381576a87df" />
+
 
 - Live demo: https://proofcert-lac.vercel.app/
 - Demo video: ADD_YOUR_VIDEO_LINK
